@@ -11,7 +11,7 @@
       background: linear-gradient(135deg, #f5f5f5 0%, #e8f5e9 100%);
       color: #333;
       transition: background 0.3s, color 0.3s;
-      padding-bottom: 60px; /* Footer height */
+      padding-bottom: 60px;
     }
     header {
       background: linear-gradient(135deg, #2e7d32 0%, #388e3c 100%);
@@ -71,7 +71,6 @@
       transform: translateY(-2px);
       box-shadow: 0 6px 12px rgba(0,0,0,0.15);
     }
-    /* --- New Styles for Updated Sections --- */
     .earn-item, .deal-item {
       display: flex;
       align-items: center;
@@ -124,13 +123,26 @@
         background: #1b5e20;
         transform: scale(1.05);
     }
-    /* Festival Tab Specific Style */
+    
+    /* Festival Tab Specific Styles */
     #festival .card {
-        border-left: 5px solid #ff9800; /* Festive orange border */
+        border-left: 5px solid #ff9800;
         background: linear-gradient(to right, #fff8e1, white);
     }
+    .diwali-theme #festival .card {
+        border-left: 5px solid #ff5722;
+        background: linear-gradient(to right, #fff3e0, white);
+    }
+    .christmas-theme #festival .card {
+        border-left: 5px solid #e91e63;
+        background: linear-gradient(to right, #fce4ec, white);
+    }
+    .navratri-theme #festival .card {
+        border-left: 5px solid #9c27b0;
+        background: linear-gradient(to right, #f3e5f5, white);
+    }
     
-    /* --- Dark Mode --- */
+    /* Dark Mode */
     .dark {
       background: linear-gradient(135deg, #1e1e1e 0%, #121212 100%);
       color: #ddd;
@@ -158,6 +170,15 @@
     }
     .dark #festival .card {
         background: linear-gradient(to right, #332900, #2c2c2c);
+    }
+    .dark.diwali-theme #festival .card {
+        background: linear-gradient(to right, #332211, #2c2c2c);
+    }
+    .dark.christmas-theme #festival .card {
+        background: linear-gradient(to right, #330011, #2c2c2c);
+    }
+    .dark.navratri-theme #festival .card {
+        background: linear-gradient(to right, #2a0033, #2c2c2c);
     }
 
     footer {
@@ -205,6 +226,36 @@
     @keyframes spin {
       to { transform: rotate(360deg); }
     }
+
+    /* Festival Header Animation */
+    .festival-header {
+      background: linear-gradient(45deg, #FF5722, #FF9800, #FF5722);
+      background-size: 200% 200%;
+      animation: festivalGlow 3s ease infinite;
+      color: white;
+      padding: 5px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+    
+    .diwali-header {
+      background: linear-gradient(45deg, #FF5722, #FF9800, #FFC107, #FF9800, #FF5722);
+    }
+    
+    .navratri-header {
+      background: linear-gradient(45deg, #9c27b0, #e91e63, #9c27b0);
+    }
+    
+    .christmas-header {
+      background: linear-gradient(45deg, #e91e63, #2196f3, #4caf50, #2196f3, #e91e63);
+    }
+    
+    @keyframes festivalGlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
   </style>
 </head>
 <body>
@@ -213,7 +264,7 @@
   <nav>
     <button onclick="showTab('earn')" id="tab-earn" class="active">Daily Earn</button>
     <button onclick="showTab('deals')" id="tab-deals">Discounts</button>
-    <button onclick="showTab('festival')" id="tab-festival">नवरात्रि उत्सव</button>
+    <button onclick="showTab('festival')" id="tab-festival">फेस्टिवल ऑफर्स</button>
     <button onclick="showTab('settings')" id="tab-settings">Settings</button>
   </nav>
 
@@ -253,14 +304,6 @@
             </div>
             <a href="https://www.amazon.in/deals" target="_blank" class="deal-link">Check Now</a>
         </div>
-        <div class="deal-item">
-            <img src="https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&h=100&q=80" alt="AC">
-            <div class="earn-item-content">
-                <h4>Croma Festival of Dreams</h4>
-                <p>ACs & Appliances पर आकर्षक छूट।</p>
-            </div>
-            <a href="#" target="_blank" class="deal-link">Explore</a>
-        </div>
       </div>
 
       <h3 class="category-title">फर्नीचर (Furniture)</h3>
@@ -273,68 +316,14 @@
             </div>
             <a href="#" target="_blank" class="deal-link">View Deal</a>
         </div>
-         <div class="deal-item">
-            <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&h=100&q=80" alt="Bed">
-            <div class="earn-item-content">
-                <h4>Urban Ladder Specials</h4>
-                <p>बेड और मैट्रेस पर खास कॉम्बो ऑफर्स।</p>
-            </div>
-            <a href="#" target="_blank" class="deal-link">View Deal</a>
-        </div>
-      </div>
-      
-      <h3 class="category-title">ग्रॉसरी (Grocery)</h3>
-       <div class="card">
-        <div class="deal-item">
-            <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&h=100&q=80" alt="Groceries">
-            <div class="earn-item-content">
-                <h4>BigBasket Monthly Sale</h4>
-                <p>महीने की ग्रॉसरी पर 25% तक की बचत।</p>
-            </div>
-            <a href="#" target="_blank" class="deal-link">Shop Now</a>
-        </div>
-         <div class="deal-item">
-            <img src="https://images.unsplash.com/photo-1592924356291-6b58306fe500?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&h=100&q=80" alt="Veggies">
-            <div class="earn-item-content">
-                <h4>Blinkit Express Deals</h4>
-                <p>ताज़ी सब्जियों और फलों पर स्पेशल डिस्काउंट।</p>
-            </div>
-            <a href="#" target="_blank" class="deal-link">Shop Now</a>
-        </div>
       </div>
     </div>
 
     <div id="festival" class="tab" style="display:none;">
-      <h2>नवरात्रि उत्सव (Navratri Festival)</h2>
-      <div class="card">
-        <h4>एथनिक वियर पर धूम!</h4>
-        <div class="deal-item">
-            <img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&h=100&q=80" alt="Ethnic Wear">
-            <div class="earn-item-content">
-                <p>Myntra & Ajio पर गरबा ड्रेसेस और एथनिक वियर पर <strong>50-70%</strong> की छूट।</p>
-            </div>
-            <a href="#" target="_blank" class="deal-link">Shop Now</a>
-        </div>
-      </div>
-       <div class="card">
-        <h4>व्रत का सामान</h4>
-        <div class="deal-item">
-            <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&h=100&q=80" alt="Fasting Food">
-            <div class="earn-item-content">
-                <p>BigBasket पर व्रत के सामान (कुट्टू, सिंघाड़ा) पर स्पेशल कॉम्बो ऑफर्स।</p>
-            </div>
-            <a href="#" target="_blank" class="deal-link">Order Now</a>
-        </div>
-      </div>
-      <div class="card">
-        <h4>डांडिया नाइट्स</h4>
-        <div class="deal-item">
-            <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&h=100&q=80" alt="Dandiya Events">
-            <div class="earn-item-content">
-                <p>Paytm Insider से अपने शहर के बेस्ट डांडिया इवेंट्स के टिकट बुक करें।</p>
-            </div>
-            <a href="#" target="_blank" class="deal-link">Book Now</a>
-        </div>
+      <!-- Festival content will be loaded dynamically -->
+      <div style="text-align: center; padding: 20px;">
+        <div class="loading" style="border-top-color: #2e7d32; margin: 0 auto;"></div>
+        <p>Loading festival offers...</p>
       </div>
     </div>
 
@@ -349,7 +338,7 @@
       </div>
       <div class="card">
         <h3>About Wexaur</h3>
-          <h4>wexaur</h4>  
+        <h4>wexaur</h4>  
         <p></p>
       </div>
     </div>
@@ -359,6 +348,186 @@
   <footer>© 2025 | Powered by Wexaur. | All rights reserved.</footer>
 
   <script>
+    // Festival Detection with corrected dates
+    function getCurrentFestival() {
+      const now = new Date();
+      const month = now.getMonth() + 1; // 1-12
+      const date = now.getDate();
+      
+      // Navratri - 21 September to 5 October
+      if ((month === 9 && date >= 21) || (month === 10 && date <= 5)) {
+        return {
+          name: "नवरात्रि उत्सव",
+          themeColor: "#9c27b0",
+          tabName: "navratri",
+          themeClass: "navratri-theme",
+          headerClass: "navratri-header"
+        };
+      }
+      
+      // Diwali - 5 October to 15 November
+      if ((month === 10 && date >= 5) || (month === 11 && date <= 15)) {
+        return {
+          name: "दिवाली महोत्सव",
+          themeColor: "#ff5722",
+          tabName: "diwali",
+          themeClass: "diwali-theme",
+          headerClass: "diwali-header"
+        };
+      }
+      
+      // Christmas - 15 November to 31 December
+      if ((month === 11 && date >= 15) || (month === 12 && date <= 31)) {
+        return {
+          name: "क्रिसमस सेल",
+          themeColor: "#e91e63", 
+          tabName: "christmas",
+          themeClass: "christmas-theme",
+          headerClass: "christmas-header"
+        };
+      }
+      
+      // Default - No festival (Rest of the year)
+      return {
+        name: "फेस्टिवल ऑफर्स",
+        themeColor: "#388e3c",
+        tabName: "festival",
+        themeClass: "default-festival",
+        headerClass: ""
+      };
+    }
+
+    // Festival Content
+    function getFestivalContent(festival) {
+      if (festival.tabName === "diwali") {
+        return `
+          <div class="festival-header ${festival.headerClass}">✨ ${festival.name} ✨</div>
+          <div class="card">
+            <h4>दिवाली गिफ्ट हॅम्पर्स!</h4>
+            <div class="deal-item">
+                <img src="https://images.unsplash.com/photo-1604594849809-dfedbc827105?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&h=100&q=80" alt="Diwali Hampers">
+                <div class="earn-item-content">
+                    <p>Amazon & Flipkart पर दिवाली गिफ्ट हॅम्पर्स पर <strong>60% तक की छूट</strong>।</p>
+                </div>
+                <a href="#" target="_blank" class="deal-link">Shop Now</a>
+            </div>
+          </div>
+          <div class="card">
+            <h4>पटाखे और डेकोरेशन</h4>
+            <div class="deal-item">
+                <img src="https://images.unsplash.com/photo-1478700485868-972b69dc3fc4?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&h=100&q=80" alt="Fireworks">
+                <div class="earn-item-content">
+                    <p>Myntra और HomeCentre पर पटाखे और घर सजाने के सामान पर भारी छूट।</p>
+                </div>
+                <a href="#" target="_blank" class="deal-link">Order Now</a>
+            </div>
+          </div>
+          <div class="card">
+            <h4>स्वीट्स और ड्राई फ्रूट्स</h4>
+            <div class="deal-item">
+                <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&h=100&q=80" alt="Sweets">
+                <div class="earn-item-content">
+                    <p>Haldiram's और Local Sweet Shops पर मिठाइयों और ड्राई फ्रूट्स पर कॉम्बो ऑफर्स।</p>
+                </div>
+                <a href="#" target="_blank" class="deal-link">Buy Now</a>
+            </div>
+          </div>
+          <div class="card">
+            <h4>गोल्ड ज्वेलरी ऑफर्स</h4>
+            <div class="deal-item">
+                <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&h=100&q=80" alt="Jewelry">
+                <div class="earn-item-content">
+                    <p>Tanishq और Kalyan Jewellers पर गोल्ड ज्वेलरी पर मेकिंग चार्ज फ्री।</p>
+                </div>
+                <a href="#" target="_blank" class="deal-link">Explore</a>
+            </div>
+          </div>
+        `;
+      } else if (festival.tabName === "navratri") {
+        return `
+          <div class="festival-header ${festival.headerClass}">✨ ${festival.name} ✨</div>
+          <div class="card">
+            <h4>एथनिक वियर पर धूम!</h4>
+            <div class="deal-item">
+                <img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&h=100&q=80" alt="Ethnic Wear">
+                <div class="earn-item-content">
+                    <p>Myntra & Ajio पर गरबा ड्रेसेस और एथनिक वियर पर <strong>50-70%</strong> की छूट।</p>
+                </div>
+                <a href="#" target="_blank" class="deal-link">Shop Now</a>
+            </div>
+          </div>
+          <div class="card">
+            <h4>व्रत का सामान</h4>
+            <div class="deal-item">
+                <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&h=100&q=80" alt="Fasting Food">
+                <div class="earn-item-content">
+                    <p>BigBasket पर व्रत के सामान (कुट्टू, सिंघाड़ा) पर स्पेशल कॉम्बो ऑफर्स।</p>
+                </div>
+                <a href="#" target="_blank" class="deal-link">Order Now</a>
+            </div>
+          </div>
+          <div class="card">
+            <h4>डांडिया नाइट्स</h4>
+            <div class="deal-item">
+                <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&h=100&q=80" alt="Dandiya Events">
+                <div class="earn-item-content">
+                    <p>Paytm Insider से अपने शहर के बेस्ट डांडिया इवेंट्स के टिकट बुक करें।</p>
+                </div>
+                <a href="#" target="_blank" class="deal-link">Book Now</a>
+            </div>
+          </div>
+        `;
+      } else if (festival.tabName === "christmas") {
+        return `
+          <div class="festival-header ${festival.headerClass}">🎄 ${festival.name} 🎄</div>
+          <div class="card">
+            <h4>क्रिसमस गिफ्ट्स!</h4>
+            <div class="deal-item">
+                <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&h=100&q=80" alt="Christmas Gifts">
+                <div class="earn-item-content">
+                    <p>Amazon और Flipkart पर क्रिसमस गिफ्ट्स और डेकोरेशन आइटम्स पर <strong>70% तक की छूट</strong>।</p>
+                </div>
+                <a href="#" target="_blank" class="deal-link">Shop Now</a>
+            </div>
+          </div>
+          <div class="card">
+            <h4>विंटर फैशन</h4>
+            <div class="deal-item">
+                <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&h=100&q=80" alt="Winter Fashion">
+                <div class="earn-item-content">
+                    <p>Myntra और H&M पर विंटर कपड़े और एक्सेसरीज पर बड़ी छूट।</p>
+                </div>
+                <a href="#" target="_blank" class="deal-link">Buy Now</a>
+            </div>
+          </div>
+          <div class="card">
+            <h4>न्यू ईयर पार्टी</h4>
+            <div class="deal-item">
+                <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&h=100&q=80" alt="New Year Party">
+                <div class="earn-item-content">
+                    <p>BookMyShow और Paytm Insider पर क्रिसमस और न्यू ईयर पार्टी के टिकट्स बुक करें।</p>
+                </div>
+                <a href="#" target="_blank" class="deal-link">Book Now</a>
+            </div>
+          </div>
+        `;
+      } else {
+        return `
+          <div class="festival-header">🎉 ${festival.name} 🎉</div>
+          <div class="card">
+            <h4>सीजनल सेल</h4>
+            <div class="deal-item">
+                <img src="https://images.unsplash.com/photo-1607082350899-7e105aa886ae?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&h=100&q=80" alt="Seasonal Sale">
+                <div class="earn-item-content">
+                    <p>All major platforms पर current season के हिसाब से बेस्ट डिस्काउंट्स।</p>
+                </div>
+                <a href="#" target="_blank" class="deal-link">Explore</a>
+            </div>
+          </div>
+        `;
+      }
+    }
+
     // Tabs
     function showTab(tabId) {
       document.querySelectorAll('.tab').forEach(t => t.style.display = "none");
@@ -366,17 +535,29 @@
       document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
       document.getElementById("tab-"+tabId).classList.add("active");
       
+      // Update festival content if festival tab is opened
+      if (tabId === 'festival') {
+        const festival = getCurrentFestival();
+        document.getElementById("festival").innerHTML = getFestivalContent(festival);
+        
+        // Apply festival theme class to body
+        document.body.classList.remove('diwali-theme', 'navratri-theme', 'christmas-theme');
+        if (festival.themeClass) {
+          document.body.classList.add(festival.themeClass);
+        }
+      }
+      
       // Update page title based on active tab
       const tabNames = {
         'earn': 'Daily Earn',
         'deals': 'Discounts',
-        'festival': 'नवरात्रि उत्सव',
+        'festival': 'Festival Offers',
         'settings': 'Settings'
       };
       document.title = `Wexaur - ${tabNames[tabId]}`;
     }
 
-    // Daily Earn Logic - Updated with Objects
+    // Daily Earn Logic
     const earnApps = [
       {
         logo: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' width='48px' height='48px'%3E%3Cpath fill='%234285F4' d='M24 9.8C20.2 9.8 17.1 11.6 15 14.3l5.3 5.3c.8-1.4 2.3-2.4 4-2.4 2.6 0 4.7 2.1 4.7 4.7s-2.1 4.7-4.7 4.7c-1.7 0-3.2-1-4-2.4l-5.3 5.3c2.1 2.8 5.2 4.5 8.9 4.5 6.2 0 11.2-5 11.2-11.2S30.2 9.8 24 9.8z'/%3E%3Cpath fill='%2334A853' d='M9.8 24c0-3.8 1.7-7 4.5-9.2L9 9.5C5.1 13.1 2.8 18.3 2.8 24s2.3 10.9 6.2 14.5l5.3-5.3C11.6 31 9.8 27.8 9.8 24z'/%3E%3Cpath fill='%23FBBC05' d='M15 33.7l-5.3 5.3C5.1 34.9 2.8 29.7 2.8 24s2.3-10.9 6.2-14.5l5.3 5.3c-2.8 2.1-4.5 5.2-4.5 8.9z'/%3E%3Cpath fill='%23EA4335' d='M33.7 15l5.3-5.3C34.9 5.1 29.7 2.8 24 2.8S13.1 5.1 9 9.5l5.3 5.3c2.1-2.8 5.2-4.5 8.9-4.5 3.8 0 7 1.7 9.2 4.5z'/%3E%3C/svg%3E",
@@ -388,12 +569,13 @@
         name: "Swagbucks",
         desc: "सर्वे, वीडियो देखने और शॉपिंग पर पॉइंट्स कमाएं।"
       },
-       {
+      {
         logo: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23F44336' d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15v-4H8v-2h3V7h2v4h3v2h-3v4h-2z'/%3E%3C/svg%3E",
         name: "Roz Dhan",
         desc: "न्यूज़ पढ़ने, गेम खेलने और टास्क पूरे करके पैसे कमाएँ।"
       }
     ];
+    
     let lastTime = localStorage.getItem("lastTime");
     
     function updateEarnContent() {
@@ -442,10 +624,17 @@
       document.getElementById("themeSelect").value = savedTheme;
       if(savedTheme === "dark") document.body.classList.add("dark");
       
+      // Apply current festival theme
+      const festival = getCurrentFestival();
+      document.body.classList.add(festival.themeClass);
+      
+      // Update festival tab button text
+      document.getElementById("tab-festival").textContent = festival.name;
+      
       // Initialize earn content after page loads
       setTimeout(() => {
         updateEarnContent();
-      }, 500); // Small delay to show loading animation
+      }, 500);
     };
 
     // Theme Change
